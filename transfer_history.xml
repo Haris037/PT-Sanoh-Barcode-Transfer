@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- ACTION -->
+    <record id="action_stock_transfer_history" model="ir.actions.act_window">
+      <field name="name">Transfer History</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">stock.transfer.history</field>
+      <field name="view_mode">list,form</field>
+      <field name="context">{}</field>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">Belum ada riwayat transfer.</p>
+        <p>Riwayat dari QR1 Internal Transfer akan tampil di sini.</p>
+      </field>
+    </record>
+
+    <!-- LIST VIEW -->
+    <record id="view_stock_transfer_history_list" model="ir.ui.view">
+      <field name="name">stock.transfer.history.list</field>
+      <field name="model">stock.transfer.history</field>
+      <field name="arch" type="xml">
+        <list string="Transfer History" create="false" editable="bottom" default_order="create_date desc">
+          <field name="barcode"/>
+          <field name="sanohPN"/>
+          <field name="production_order"/>
+          <field name="lot"/>
+          <field name="rail_line_id" optional="show" string="Name"/>
+          <field name="qty"/>
+          <!-- pakai field baru -->
+          <field name="line_production_name"/>
+          <field name="date_finished_e_chutter"/>
+          <field name="date_scanned"/>
+          <field name="status"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_stock_transfer_history_form" model="ir.ui.view">
+      <field name="name">stock.transfer.history.form</field>
+      <field name="model">stock.transfer.history</field>
+      <field name="arch" type="xml">
+        <form string="Transfer History" create="false" edit="false">
+          <sheet>
+            <group>
+              <group>
+                <field name="barcode"/>
+                <field name="sanohPN"/>
+                <field name="production_order"/>
+              </group>
+              <group>
+                <field name="lot"/>
+                <field name="qty"/>
+                <!-- pakai field baru -->
+                <field name="line_production_name"/>
+              </group>
+            </group>
+            <group>
+              <group>
+                <field name="date_finished_e_chutter"/>
+                <field name="date_scanned"/>
+                <field name="status"/>
+              </group>
+              <group>
+                <field name="rail_line_id"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- MENU di Inventory -->
+    <menuitem id="menu_stock_transfer_history"
+              name="Transfer History"
+              parent="stock.menu_stock_root"
+              action="action_stock_transfer_history"
+              sequence="100"/>
+  </data>
+</odoo>

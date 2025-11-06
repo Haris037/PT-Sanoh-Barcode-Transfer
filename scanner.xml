@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_barcode_stock_transfer_form" model="ir.ui.view">
+        <field name="name">barcode.stock.transfer.form</field>
+        <field name="model">barcode.stock.transfer</field>
+        <field name="arch" type="xml">
+            <!-- boolean pakai true/false -->
+            <form string="Barcode Scanner Transfe" create="false" edit="true">
+                <sheet>
+                    <group>
+                        <field name="scanned_qr" placeholder="Scan Barcode di sini..."/>
+                    </group>
+
+                    <group string="Daftar Scan">
+                        <!-- HAPUS context yang pakai active_id -->
+                        <field name="line_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="rail_line_id" readonly="1" force_save="1"/>
+                                <field name="product_id" readonly="1" force_save="1"/>
+                                <field name="lot_no"/>
+                                <field name="quantity"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <group string="Deteksi Terakhir">
+                        <field name="rail_line_id" readonly="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="lot_no" readonly="1"/>
+                        <field name="default_qty" readonly="1"/>
+                    </group>
+
+                    <group string="Transfer (Semua Baris)">
+                        <field name="source_location_id" options="{'no_open': True}"/>
+                        <field name="dest_location_id" options="{'no_open': True}"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_transfer" type="object" string="Transfer Now"
+                            class="btn-primary oe_highlight"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_barcode_stock_transfer" model="ir.actions.act_window">
+        <field name="name">Barcode Scanner Transfer</field>
+        <field name="res_model">barcode.stock.transfer</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_barcode_stock_transfer_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_barcode_stock_transfer"
+              name="Barcode Scanner Transfe"
+              parent="stock.menu_stock_root"
+              action="action_barcode_stock_transfer"
+              sequence="95"/>
+</odoo>
